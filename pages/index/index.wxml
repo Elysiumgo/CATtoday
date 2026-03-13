@@ -2,7 +2,13 @@
 
 <scroll-view class="scrollarea" scroll-y type="list">
   <view class="container">
-
+<!-- 背景 -->
+    <image 
+    src="/images/background/room.png"
+    class="background"
+  ></image>
+  
+<!-- 猫 -->
 <image 
   src="{{cat}}" 
   class="cat"
