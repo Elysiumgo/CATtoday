@@ -1,0 +1,13 @@
+<!--index.wxml-->
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+
+<image 
+  src="{{cat}}" 
+  class="cat"
+  bindtap="petCat"
+/>
+
+</view>
+</scroll-view>
