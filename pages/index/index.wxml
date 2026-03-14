@@ -1,19 +1,27 @@
-<!--index.wxml-->
+<!-- index.wxml -->
 
-<scroll-view class="scrollarea" scroll-y type="list">
-  <view class="container">
+<view class="container" bindtap="tapFloor">
+
 <!-- 背景 -->
-    <image 
-    src="/images/background/room.png"
-    class="background"
-  ></image>
-  
+<image 
+  src="/images/background/room.png"
+  class="background"
+></image>
+
 <!-- 猫 -->
 <image 
   src="{{cat}}" 
-  class="cat"
+  class="cat" 
+  style="left:{{catX}}rpx; top:{{catY}}rpx;"
   bindtap="petCat"
-/>
+ 
+  ></image>
 
+ <!-- 猫碗 -->
+ <image
+    src="/images/objects/bowl.png"
+    class="bowl"
+    bindtap="feedCat"
+  ></image>
 </view>
-</scroll-view>
+
