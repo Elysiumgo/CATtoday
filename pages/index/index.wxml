@@ -1,0 +1,125 @@
+<view class="container" bindtap="tapFloor">
+  <image src="{{currentBackground}}" class="background" mode="aspectFill"></image>
+
+  <view class="hud" style="top: {{hudTop}}rpx;" catchtap="noop">
+    <view class="stat">
+      <image src="/images/ui/fish.png" class="stat-icon"></image>
+      <view class="meter"><view class="meter-fill hunger" style="width: {{hunger}}%;"></view></view>
+    </view>
+    <view class="stat">
+      <image src="/images/ui/heart.png" class="stat-icon"></image>
+      <view class="meter"><view class="meter-fill happiness" style="width: {{happiness}}%;"></view></view>
+    </view>
+    <view class="stat">
+      <image src="/images/ui/bolt.png" class="stat-icon"></image>
+      <view class="meter"><view class="meter-fill energy" style="width: {{energy}}%;"></view></view>
+    </view>
+    <view class="stat">
+      <image src="/images/ui/star.png" class="stat-icon"></image>
+      <view class="meter"><view class="meter-fill affinity" style="width: {{affinity}}%;"></view></view>
+    </view>
+  </view>
+
+  <view wx:if="{{message}}" class="message" style="top: {{messageTop}}rpx;" catchtap="noop">{{message}}</view>
+  <view wx:if="{{lifeLog}}" class="life-log" style="top: {{lifeLogTop}}rpx;" catchtap="noop">{{lifeLog}}</view>
+
+  <view class="corner-menu" catchtap="noop">
+    <button class="corner-trigger {{menuOpenClass}}" catchtap="toggleMenu"></button>
+    <view wx:if="{{menuOpen}}" class="menu-panel">
+      <button
+        wx:for="{{sceneTabs}}"
+        wx:key="id"
+        class="menu-item {{currentScene == item.id ? 'active' : ''}}"
+        data-scene="{{item.id}}"
+        catchtap="switchScene"
+      >
+        <text class="menu-icon">{{item.icon}}</text>
+        <text>{{item.label}}</text>
+      </button>
+      <button class="menu-item locked" catchtap="openSkinPanel">
+        <text class="menu-icon">◇</text>
+        <text>皮肤</text>
+      </button>
+    </view>
+  </view>
+
+  <image
+    wx:if="{{showDecorSprites}}"
+    src="/images/objects/cat_bed.png"
+    class="bed object"
+    style="left: {{bedX}}rpx; top: {{bedY}}rpx;"
+    catchtap="restInBed"
+  ></image>
+
+  <image
+    wx:if="{{showDecorSprites}}"
+    src="/images/objects/yarn.png"
+    class="yarn object"
+    style="left: {{yarnX}}rpx; top: {{yarnY}}rpx;"
+    catchtap="playWithYarn"
+  ></image>
+
+  <image
+    wx:if="{{showDecorSprites}}"
+    src="/images/objects/toy_mouse.png"
+    class="toy-mouse object"
+    style="left: {{mouseX}}rpx; top: {{mouseY}}rpx;"
+    catchtap="playWithMouse"
+  ></image>
+
+  <image
+    wx:if="{{showKibble}}"
+    src="/images/objects/kibble.png"
+    class="kibble"
+    style="left: {{kibbleX}}rpx; top: {{kibbleY}}rpx;"
+  ></image>
+
+  <image
+    wx:if="{{showDecorSprites}}"
+    src="/images/objects/bowl.png"
+    class="bowl object"
+    style="left: {{bowlX}}rpx; top: {{bowlY}}rpx;"
+    catchtap="feedCat"
+  ></image>
+
+  <view
+    wx:if="{{!showDecorSprites}}"
+    class="hit-zone bed-hit"
+    style="left: {{bedX}}rpx; top: {{bedY}}rpx;"
+    catchtap="restInBed"
+  ></view>
+
+  <view
+    wx:if="{{!showDecorSprites}}"
+    class="hit-zone yarn-hit"
+    style="left: {{yarnX}}rpx; top: {{yarnY}}rpx;"
+    catchtap="playWithYarn"
+  ></view>
+
+  <view
+    wx:if="{{!showDecorSprites}}"
+    class="hit-zone mouse-hit"
+    style="left: {{mouseX}}rpx; top: {{mouseY}}rpx;"
+    catchtap="playWithMouse"
+  ></view>
+
+  <view
+    wx:if="{{!showDecorSprites}}"
+    class="hit-zone bowl-hit"
+    style="left: {{bowlX}}rpx; top: {{bowlY}}rpx;"
+    catchtap="feedCat"
+  ></view>
+
+  <view
+    wx:if="{{bubbleText}}"
+    class="bubble"
+    style="left: {{catX + 58}}rpx; top: {{catY - 50}}rpx;"
+  >{{bubbleText}}</view>
+
+  <image
+    src="{{cat}}"
+    class="cat"
+    style="left: {{catX}}rpx; top: {{catY}}rpx; width: {{catSize}}rpx; height: {{catSize}}rpx;"
+    catchtap="petCat"
+  ></image>
+</view>

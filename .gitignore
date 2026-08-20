@@ -1,0 +1,15 @@
+# WeChat Developer Tools local settings
+project.private.config.json
+
+# Generated dependencies and build output
+node_modules/
+miniprogram_npm/
+dist/
+*.log
+
+# Local workspace metadata
+.agents/
+.codex/
+.DS_Store
+Thumbs.db
+

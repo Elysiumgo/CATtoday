@@ -1,0 +1,274 @@
+.container {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  background: #e9b176;
+  box-sizing: border-box;
+}
+
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+}
+
+.hud {
+  position: absolute;
+  z-index: 10;
+  left: 18rpx;
+  right: 18rpx;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8rpx;
+  padding: 10rpx;
+  border: 3rpx solid #6f432b;
+  background: rgba(255, 236, 185, 0.88);
+  box-sizing: border-box;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.stat-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 6rpx;
+  image-rendering: pixelated;
+}
+
+.meter {
+  width: 100%;
+  height: 16rpx;
+  border: 2rpx solid #6f432b;
+  background: #f6d698;
+  box-sizing: border-box;
+}
+
+.meter-fill {
+  height: 100%;
+}
+
+.hunger {
+  background: #5aa7d8;
+}
+
+.happiness {
+  background: #ef6a64;
+}
+
+.energy {
+  background: #f4c84b;
+}
+
+.affinity {
+  background: #8fc36b;
+}
+
+.message {
+  position: absolute;
+  z-index: 10;
+  left: 18rpx;
+  right: 18rpx;
+  min-height: 38rpx;
+  padding: 8rpx 14rpx;
+  border: 3rpx solid #6f432b;
+  background: rgba(255, 248, 214, 0.9);
+  color: #5a3423;
+  font-size: 22rpx;
+  line-height: 28rpx;
+  box-sizing: border-box;
+}
+
+.life-log {
+  position: absolute;
+  z-index: 10;
+  left: 18rpx;
+  right: 18rpx;
+  padding: 8rpx 14rpx;
+  border: 3rpx solid #6f432b;
+  background: rgba(239, 218, 172, 0.9);
+  color: #5a3423;
+  font-size: 20rpx;
+  line-height: 26rpx;
+  box-sizing: border-box;
+}
+
+.corner-menu {
+  position: absolute;
+  z-index: 11;
+  right: 0;
+  top: 0;
+}
+
+.corner-trigger {
+  width: 96rpx;
+  height: 96rpx;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.corner-trigger::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-top: 96rpx solid rgba(255, 236, 185, 0.94);
+  border-left: 96rpx solid transparent;
+}
+
+.corner-trigger::after {
+  content: "";
+  position: absolute;
+  right: 18rpx;
+  top: 16rpx;
+  width: 18rpx;
+  height: 18rpx;
+  border-right: 4rpx solid #6f432b;
+  border-bottom: 4rpx solid #6f432b;
+  transform: rotate(45deg);
+}
+
+.corner-trigger.open::after {
+  transform: rotate(225deg);
+  top: 26rpx;
+}
+
+.menu-panel {
+  position: absolute;
+  top: 82rpx;
+  right: 14rpx;
+  width: 182rpx;
+  padding: 8rpx;
+  border: 3rpx solid #6f432b;
+  background: rgba(255, 248, 214, 0.95);
+  box-sizing: border-box;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44rpx;
+  margin: 0 0 6rpx;
+  padding: 0 8rpx;
+  border: 3rpx solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #5a3423;
+  font-size: 19rpx;
+  line-height: 38rpx;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.menu-item::after,
+.corner-trigger::after {
+  border: 0;
+}
+
+.menu-item.active {
+  background: #f4c84b;
+  border-color: #6f432b;
+}
+
+.menu-item.locked {
+  opacity: 0.72;
+}
+
+.menu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30rpx;
+  margin-right: 6rpx;
+  font-size: 20rpx;
+}
+
+.cat,
+.object,
+.kibble,
+.hit-zone {
+  position: absolute;
+  z-index: 4;
+  image-rendering: pixelated;
+}
+
+.cat {
+  z-index: 6;
+}
+
+.bed {
+  width: 176rpx;
+  height: 134rpx;
+}
+
+.yarn {
+  width: 82rpx;
+  height: 74rpx;
+}
+
+.toy-mouse {
+  width: 102rpx;
+  height: 60rpx;
+}
+
+.bowl {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+.kibble {
+  z-index: 5;
+  width: 70rpx;
+  height: 50rpx;
+}
+
+.hit-zone {
+  background: transparent;
+}
+
+.bed-hit {
+  width: 176rpx;
+  height: 134rpx;
+}
+
+.yarn-hit {
+  width: 112rpx;
+  height: 96rpx;
+}
+
+.mouse-hit {
+  width: 130rpx;
+  height: 90rpx;
+}
+
+.bowl-hit {
+  width: 90rpx;
+  height: 90rpx;
+}
+
+.bubble {
+  position: absolute;
+  z-index: 12;
+  min-width: 72rpx;
+  padding: 8rpx 12rpx;
+  border: 4rpx solid #6f432b;
+  background: #fff5d1;
+  color: #5a3423;
+  font-size: 22rpx;
+  line-height: 28rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
