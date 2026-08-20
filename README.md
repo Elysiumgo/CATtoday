@@ -12,7 +12,15 @@
 | 项目性质 | 个人游戏项目，开发中 |
 | 主要工作 | 系统策划、交互设计、像素表现整合与程序实现 |
 
-## 当前演示
+## 实机演示
+
+<p align="center">
+  <img src="Docs/Media/cattoday-gameplay-night.png" width="320" alt="猫今天夜间房间实机截图">
+</p>
+
+<p align="center">夜间房间实机画面：状态条、昼夜氛围、猫咪自主活动及场景交互物。</p>
+
+### 场景展示
 
 <p align="center">
   <img src="images/background/room_day.png" width="220" alt="白天房间">
